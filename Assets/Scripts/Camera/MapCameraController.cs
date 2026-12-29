@@ -107,12 +107,12 @@ public class MapCameraController : MonoBehaviour
 
             if (!enforceFullScreenViewport) return;
 
-            var r = _camera.rect;
+            var cameraRect = _camera.rect;
             bool notFull =
-                Mathf.Abs(r.x) > 0.0001f ||
-                Mathf.Abs(r.y) > 0.0001f ||
-                Mathf.Abs(r.width - 1f) > 0.0001f ||
-                Mathf.Abs(r.height - 1f) > 0.0001f;
+                Mathf.Abs(cameraRect.x) > 0.0001f ||
+                Mathf.Abs(cameraRect.y) > 0.0001f ||
+                Mathf.Abs(cameraRect.width - 1f) > 0.0001f ||
+                Mathf.Abs(cameraRect.height - 1f) > 0.0001f;
 
             if (notFull)
             {
@@ -265,12 +265,12 @@ public class MapCameraController : MonoBehaviour
             var result = new List<WaypointGeoCache>();
             var routeManager = FindObjectOfType<RouteManager>();
             if (routeManager == null || abstractMap == null) return result;
-            var data = routeManager.GetRouteData();
-            if (data == null || data.waypoints == null) return result;
+            var routeData = routeManager.GetRouteData();
+            if (routeData == null || routeData.waypoints == null) return result;
 
-            for (int i = 0; i < data.waypoints.Count; i++)
+            for (int i = 0; i < routeData.waypoints.Count; i++)
             {
-                var wp = data.waypoints[i];
+                var wp = routeData.waypoints[i];
                 try
                 {
                     var geo = wp.hasGeoPosition
